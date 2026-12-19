@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="NEXUS — единая игровая экосистема.">
+
+  <title>NEXUS — One Platform. Every Game.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <a href="#home" class="brand" data-page="home">
+    <span class="brand-mark">N</span>
+    <span>NEXUS</span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <nav class="main-nav" id="mainNav">
+    <a href="#home" data-page="home" class="nav-link active">Главная</a>
+    <a href="#games" data-page="games" class="nav-link">Игры</a>
+    <a href="#library" data-page="library" class="nav-link">Библиотека</a>
+    <a href="#videos" data-page="videos" class="nav-link">Видео</a>
+    <a href="#shop" data-page="shop" class="nav-link">Магазин</a>
+    <a href="#about" data-page="about" class="nav-link">О проекте</a>
+  </nav>
+
+  <div class="header-actions">
+    <span class="demo-pill">DEMO 0.1</span>
+    <button class="button button-quiet" id="profileButton">
+      Мой профиль
+    </button>
+  </div>
+
+</header>
+
+
+<main>
+
+  <!-- ГЛАВНАЯ -->
+
+  <section class="page active" id="page-home">
+
+    <section class="hero section-wrap">
+
+      <div class="hero-copy">
+
+        <div class="eyebrow">
+          ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ
+        </div>
+
+        <h1>
+          Одна платформа.<br>
+          <span>Каждая игра.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Собирай свою игровую историю, открывай новые игры,
+          делись моментами и находи всё необходимое
+          в одном пространстве.
+        </p>
+
+        <div class="hero-actions">
+          <button class="button button-primary" data-go="games">
+            Исследовать игры ↗
+          </button>
+
+          <button class="button button-outline" data-go="about">
+            О NEXUS
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>01</strong>
+            <span>Игровая платформа</span>
+          </div>
+
+          <div>
+            <strong>02</strong>
+            <span>Видео</span>
+          </div>
+
+          <div>
+            <strong>03</strong>
+            <span>Магазин</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+
+        <div class="hero-core">
+          <span class="core-symbol">N</span>
+          <span class="core-caption">YOUR GAME<br>UNIVERSE</span>
+        </div>
+
+        <div class="float-card float-card-top">
+          <span class="mini-icon purple">◈</span>
+          <div>
+            <b>Твоя библиотека</b>
+            <small>Все игры в одном месте</small>
+          </div>
+        </div>
+
+        <div class="float-card float-card-bottom">
+          <span class="mini-icon blue">▶</span>
+          <div>
+            <b>Игровые моменты</b>
+            <small>Смотри и делись</small>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <section class="section-wrap">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ЭКОСИСТЕМА</div>
+          <h2>Всё для твоей <span>игровой жизни</span></h2>
+        </div>
+
+        <p>Четыре направления — одно пространство.</p>
+      </div>
+
+      <div class="feature-grid">
+
+        <article class="feature-card" data-go="games">
+          <div class="feature-icon purple">⌘</div>
+          <div class="feature-number">01 / PLATFORM</div>
+          <h3>Игровая платформа</h3>
+          <p>Каталог игр и пространство для твоей игровой истории.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="feature-card" data-go="videos">
+          <div class="feature-icon blue">▶</div>
+          <div class="feature-number">02 / VIDEO</div>
+          <h3>Видеохостинг</h3>
+          <p>Игровые ролики, прохождения и моменты сообщества.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="feature-card" data-go="shop">
+          <div class="feature-icon orange">◇</div>
+          <div class="feature-number">03 / SHOP</div>
+          <h3>Интернет-магазин</h3>
+          <p>Цифровые товары и аксессуары для игроков.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+        <article class="feature-card" data-go="about">
+          <div class="feature-icon green">{ }</div>
+          <div class="feature-number">04 / API</div>
+          <h3>База данных и API</h3>
+          <p>Единая серверная основа для всех модулей NEXUS.</p>
+          <span class="card-arrow">↗</span>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-wrap home-preview">
+
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ПОПУЛЯРНОЕ</div>
+          <h2>Игры, которые <span>стоит открыть</span></h2>
+        </div>
+
+        <button class="text-button" data-go="games">
+          Весь каталог ↗
+        </button>
+      </div>
+
+      <div class="game-grid compact" id="homeGames"></div>
+
+    </section>
+
+
+    <section class="section-wrap api-strip">
+
+      <div>
+        <div class="eyebrow">СИСТЕМНЫЙ СТАТУС</div>
+        <h3>Сервер NEXUS</h3>
+        <p id="apiMessage">Проверяем соединение с API...</p>
+      </div>
+
+      <div class="status-wrap">
+        <span class="status-dot" id="apiDot"></span>
+        <strong id="apiStatus">Проверка</strong>
+      </div>
+
+    </section>
+
+  </section>
+
+
+  <!-- КАТАЛОГ ИГР -->
+
+  <section class="page section-wrap" id="page-games">
+
+    <div class="page-heading">
+      <div class="eyebrow">NEXUS PLATFORM / CATALOG</div>
+      <h1>Каталог <span>игр</span></h1>
+      <p>Открывай новые миры, изучай подробности и собирай свою коллекцию.</p>
+    </div>
+
+    <div class="toolbar game-toolbar">
+      <input id="gameSearch" class="search-input" type="search" placeholder="⌕ Найти игру в Steam..." aria-label="Поиск игр">
+      <select id="genreFilter" class="search-input" aria-label="Фильтр по жанру">
+        <option value="">Все жанры</option>
+        <option value="Экшены">Экшены</option>
+        <option value="Приключенческие игры">Приключения</option>
+        <option value="Ролевые игры">Ролевые игры</option>
+        <option value="Инди">Инди</option>
+        <option value="Стратегии">Стратегии</option>
+        <option value="Симуляторы">Симуляторы</option>
+        <option value="Гонки">Гонки</option>
+        <option value="Спортивные игры">Спорт</option>
+      </select>
+      <select id="gameSort" class="search-input" aria-label="Сортировка игр">
+        <option value="relevance">По релевантности</option>
+        <option value="title">По названию</option>
+        <option value="price-low">Сначала дешевле</option>
+        <option value="price-high">Сначала дороже</option>
+      </select>
+      <span class="result-count" id="gameCount"></span>
+    </div>
+
+    <div class="catalog-tabs">
+      <button class="catalog-tab active" type="button" data-catalog-tab="search">Каталог Steam</button>
+      <button class="catalog-tab" type="button" data-catalog-tab="favorites">Избранное <span id="favoriteCount">0</span></button>
+    </div>
+
+    <div class="game-grid" id="gamesGrid"></div>
+    <div class="game-grid" id="favoritesGrid" hidden></div>
+
+  </section>
+
+
+  <section class="page section-wrap" id="page-game-detail">
+    <button class="text-button back-button" type="button" id="backToGames">← Назад к каталогу</button>
+    <div id="gameDetailContent">
+      <p class="empty-state">Загружаем информацию об игре...</p>
+    </div>
+  </section>
+
+
+  <section class="page section-wrap" id="page-library">
+    <div class="page-heading">
+      <div class="eyebrow">NEXUS / STEAM INTEGRATION</div>
+      <h1>Моя <span>библиотека</span></h1>
+      <p>Подключи Steam, чтобы увидеть свои игры и игровую статистику.</p>
+    </div>
+
+    <div class="library-connect" id="libraryConnect">
+      <div>
+        <div class="eyebrow">STEAM ACCOUNT</div>
+        <h2>Твоя игровая история — здесь</h2>
+        <p>Войди через Steam. NEXUS получит доступ к публичным данным профиля и библиотеке игр.</p>
+      </div>
+      <a class="button button-primary" id="steamConnectButton" href="#">Подключить Steam ↗</a>
+    </div>
+
+    <div id="libraryContent" hidden>
+      <div class="library-summary" id="librarySummary"></div>
+      <div class="section-heading library-heading">
+        <div>
+          <div class="eyebrow">RECENTLY PLAYED</div>
+          <h2>Недавно <span>запускал</span></h2>
+        </div>
+      </div>
+      <div class="game-grid compact" id="recentGamesGrid"></div>
+      <div class="section-heading library-heading">
+        <div>
+          <div class="eyebrow">YOUR COLLECTION</div>
+          <h2>Все <span>игры</span></h2>
+        </div>
+        <span class="result-count" id="libraryGameCount"></span>
+      </div>
+      <div class="game-grid" id="libraryGamesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ВИДЕО -->
+
+  <section class="page section-wrap" id="page-videos">
+
+    <div class="page-heading">
+      <div class="eyebrow">NEXUS VIDEO / COMMUNITY</div>
+      <h1>Игровое <span>видео</span></h1>
+      <p>Смотри прохождения, обзоры и яркие игровые моменты.</p>
+    </div>
+
+    <div class="video-topline">
+      <span class="subtle-label">ВИДЕО СООБЩЕСТВА</span>
+
+      <button class="button button-primary" id="addVideoButton">
+        ＋ Добавить видео
+      </button>
+    </div>
+
+    <div class="video-grid" id="videosGrid"></div>
+
+    <div class="notice">
+      Демо-режим: добавляются название, игра и ссылка на внешний
+      видеоролик. Физическая загрузка видеофайлов пока не подключена.
+    </div>
+
+  </section>
+
+
+  <!-- МАГАЗИН -->
+
+  <section class="page section-wrap" id="page-shop">
+
+    <div class="page-heading">
+      <div class="eyebrow">NEXUS SHOP / STORE</div>
+      <h1>Магазин <span>NEXUS</span></h1>
+      <p>Цифровые товары и аксессуары для твоего игрового пространства.</p>
+    </div>
+
+    <div class="shop-layout">
+
+      <div>
+        <div class="shop-grid" id="productsGrid"></div>
+      </div>
+
+      <aside class="cart-panel">
+
+        <div class="cart-title">
+          <h3>Корзина</h3>
+          <span id="cartCount" class="cart-count">0</span>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+          <p class="empty-state">Пока здесь пусто.</p>
+        </div>
+
+        <div class="cart-total">
+          <span>Итого</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+
+        <button class="button button-primary full-width" id="checkoutButton">
+          Оформить заказ
+        </button>
+
+        <p class="tiny-note">Демонстрационный заказ без оплаты.</p>
+
+      </aside>
+
+    </div>
+
+  </section>
+
+
+  <!-- О ПРОЕКТЕ -->
+
+  <section class="page section-wrap" id="page-about">
+
+    <div class="page-heading">
+      <div class="eyebrow">ABOUT THE PROJECT</div>
+      <h1>Больше, чем <span>каталог игр</span></h1>
+      <p>
+        NEXUS объединяет игровую историю, контент и сервисы
+        в едином персональном пространстве.
+      </p>
+    </div>
+
+    <div class="about-layout">
+
+      <article class="about-card">
+        <div class="eyebrow">ИДЕЯ ПРОЕКТА</div>
+
+        <h2>
+          Игровая идентичность<br>
+          в одном месте.
+        </h2>
+
+        <p>
+          Игровые платформы хранят отдельные части опыта игрока.
+          NEXUS задуман как единое пространство, в котором можно
+          собирать свою библиотеку, следить за игровым путём,
+          смотреть видео и пользоваться магазином.
+        </p>
+      </article>
+
+      <article class="tech-card">
+        <div class="eyebrow">ТЕХНОЛОГИИ DEMO 0.1</div>
+
+        <div class="tech-row">
+          <span>Frontend</span>
+          <b>HTML · CSS · JavaScript</b>
+        </div>
+
+        <div class="tech-row">
+          <span>Backend</span>
+          <b>Cloudflare Workers</b>
+        </div>
+
+        <div class="tech-row">
+          <span>API</span>
+          <b>REST · JSON · HTTP</b>
+        </div>
+
+        <div class="tech-row">
+          <span>Database</span>
+          <b>Supabase · PostgreSQL</b>
+        </div>
+      </article>
+
+    </div>
+
+
+    <div class="api-doc">
+
+      <div>
+        <div class="eyebrow">BACKEND / REST API</div>
+        <h2>Единая точка взаимодействия</h2>
+
+        <p>
+          Frontend отправляет HTTP-запросы к API.
+          Сервер обрабатывает запросы и работает с базой данных.
+        </p>
+      </div>
+
+      <div class="endpoint-list">
+
+        <div><code>GET</code><span>/api/health</span><small>Статус сервера</small></div>
+        <div><code>GET</code><span>/api/games</span><small>Каталог и фильтры Steam</small></div>
+        <div><code>GET</code><span>/api/games/popular</span><small>Популярные игры Steam</small></div>
+        <div><code>GET</code><span>/api/games/:appId</span><small>Подробная страница игры</small></div>
+        <div><code>GET</code><span>/api/wishlist</span><small>Избранные игры</small></div>
+        <div><code>GET</code><span>/api/steam/library</span><small>Библиотека Steam</small></div>
+        <div><code>GET</code><span>/api/auth/steam</span><small>Вход через Steam OpenID</small></div>
+        <div><code>GET</code><span>/api/videos</span><small>Каталог видео</small></div>
+        <div><code>POST</code><span>/api/videos</span><small>Добавить видео</small></div>
+        <div><code>GET</code><span>/api/products</span><small>Каталог товаров</small></div>
+        <div><code>POST</code><span>/api/orders</span><small>Создать заказ</small></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- ПОДВАЛ -->
+
+<footer class="site-footer">
+
+  <a class="brand" href="#home" data-page="home">
+    <span class="brand-mark">N</span>
+    <span>NEXUS</span>
+  </a>
+
+  <span>One Platform. Every Game.</span>
+
+  <span>Учебный проект · DEMO 0.1 · 2026</span>
+
+</footer>
+
+
+<!-- ОКНО ДОБАВЛЕНИЯ ВИДЕО -->
+
+<dialog id="videoDialog" class="modal">
+
+  <form id="videoForm">
+
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">NEXUS VIDEO</div>
+        <h2>Добавить видео</h2>
+      </div>
+
+      <button type="button" class="modal-close" id="closeVideoDialog">×</button>
+    </div>
+
+    <label>
+      Название ролика
+      <input name="title" required maxlength="90" placeholder="Название видео">
+    </label>
+
+    <label>
+      Игра
+      <input name="game" required maxlength="60" placeholder="Название игры">
+    </label>
+
+    <label>
+      Ссылка на видео
+      <input name="url" type="url" required placeholder="https://...">
+    </label>
+
+    <label>
+      Автор
+      <input name="author" maxlength="40" placeholder="Твой никнейм">
+    </label>
+
+    <button class="button button-primary full-width" type="submit">
+      Добавить в каталог
+    </button>
+
+    <p class="tiny-note">
+      Сохраняются метаданные и ссылка, не сам видеофайл.
+    </p>
+
+  </form>
+
+</dialog>
+
+
+<!-- ПРОФИЛЬ -->
+
+<dialog id="profileDialog" class="modal small-modal">
+  <div class="modal-head">
+    <div>
+      <div class="eyebrow">NEXUS ACCOUNT</div>
+      <h2>Профиль игрока</h2>
+    </div>
+    <button type="button" class="modal-close" id="closeProfileDialog">×</button>
+  </div>
+  <div class="account-panel" id="accountPanel">
+    <div class="profile-avatar">N</div>
+    <h3>Добро пожаловать в NEXUS</h3>
+    <p class="muted">Войди через Steam, чтобы сохранять избранное и смотреть статистику.</p>
+    <a class="button button-primary full-width" id="profileSteamButton" href="#">Войти через Steam</a>
+  </div>
+  <div class="account-panel" id="signedInPanel" hidden>
+    <div class="profile-avatar" id="profileAvatar">N</div>
+    <h3 id="profileName">Игрок NEXUS</h3>
+    <p class="muted" id="profileSteamId"></p>
+    <div class="profile-stats">
+      <div><b id="profileFavoriteCount">0</b><span>Избранное</span></div>
+      <div><b id="profileLibraryCount">—</b><span>Игр в Steam</span></div>
+    </div>
+    <button class="button button-outline full-width" id="openLibraryButton" type="button">Моя библиотека</button>
+    <button class="button button-quiet full-width" id="logoutButton" type="button">Выйти</button>
+  </div>
+</dialog>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
