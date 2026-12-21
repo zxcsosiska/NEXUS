@@ -1,3 +1,3 @@
 window.NEXUS_CONFIG = {
-    API_BASE_URL: "http://127.0.0.1:8787/api"
+    API_BASE_URL: "https://nexus-api.babischman.workers.dev/api"
 };
