@@ -61,6 +61,7 @@
         if (refreshPromise) return refreshPromise;
 
         const refreshToken = getRefreshToken();
+
         if (!refreshToken) {
             clearSession();
             return false;
@@ -104,12 +105,16 @@
 
         if (auth) {
             const expiresAt = Number(localStorage.getItem(EXPIRY_KEY) || 0);
+
             if (getRefreshToken() && expiresAt && expiresAt <= Date.now() + 60000) {
                 await refreshSession();
             }
 
             const token = getAccessToken();
-            if (token) headers.Authorization = `Bearer ${token}`;
+
+            if (token) {
+                headers.Authorization = `Bearer ${token}`;
+            }
         }
 
         const response = await fetch(`${baseUrl}/${String(path).replace(/^\//, "")}`, {
@@ -124,92 +129,203 @@
 
         if (auth && response.status === 401 && retry && getRefreshToken()) {
             const refreshed = await refreshSession();
-            if (refreshed) return request(path, { ...options, retry: false });
+
+            if (refreshed) {
+                return request(path, { ...options, retry: false });
+            }
         }
 
         return readResponse(response);
     }
 
-    const NexusAPI = {
-        baseUrl,
-        hasSession,
-        saveSession,
-        clearSession,
-        refreshSession,
+    async function requestForm(path, formData, options = {}) {
+        const auth = Boolean(options.auth);
+        const retry = options.retry !== false;
+        const headers = {};
 
-        health() {
-            return request("health");
-        },
+        if (auth) {
+            const expiresAt = Number(localStorage.getItem(EXPIRY_KEY) || 0);
 
-        verifySteamLogin(tokenHash) {
-            return request("auth/verify", {
-                method: "POST",
-                body: { token_hash: tokenHash }
-            });
-        },
+            if (getRefreshToken() && expiresAt && expiresAt <= Date.now() + 60000) {
+                await refreshSession();
+            }
 
-        getMe() {
-            return request("me", { auth: true });
-        },
+            const token = getAccessToken();
 
-        getGames(query = "", genre = "") {
-            const params = new URLSearchParams();
-            if (query) params.set("q", query);
-            if (genre) params.set("genre", genre);
-            return request(`games${params.size ? `?${params}` : ""}`);
-        },
-
-        getGameDetails(appId) {
-            return request(`games/${encodeURIComponent(appId)}`);
-        },
-
-        getPopularGames() {
-            return request("games/popular");
-        },
-
-        getWishlist() {
-            return request("wishlist", { auth: true });
-        },
-
-        addWishlist(game) {
-            return request("wishlist", {
-                method: "POST",
-                auth: true,
-                body: game
-            });
-        },
-
-        removeWishlist(appId) {
-            return request(`wishlist/${encodeURIComponent(appId)}`, {
-                method: "DELETE",
-                auth: true
-            });
-        },
-
-        getSteamLibrary() {
-            return request("steam/library", { auth: true });
-        },
-
-        getSteamRecent() {
-            return request("steam/recent", { auth: true });
-        },
-
-        getVideos() {
-            return request("videos");
-        },
-
-        createVideo(video) {
-            return request("videos", {
-                method: "POST",
-                auth: true,
-                body: video
-            });
-        },
-
-        getProducts() {
-            return request("products");
+            if (token) {
+                headers.Authorization = `Bearer ${token}`;
+            }
         }
-    };
 
-    window.NexusAPI = NexusAPI;
+        const response = await fetch(`${baseUrl}/${String(path).replace(/^\//, "")}`, {
+            method: options.method || "POST",
+            headers,
+            body: formData
+        });
+
+        if (auth && response.status === 401 && retry && getRefreshToken()) {
+            const refreshed = await refreshSession();
+
+            if (refreshed) {
+                return requestForm(path, formData, {
+                    ...options,
+                    retry: false
+                });
+            }
+        }
+
+        return readResponse(response);
+    }
+
+
+const NexusAPI = {
+    baseUrl,
+    hasSession,
+    saveSession,
+    clearSession,
+    refreshSession,
+
+    health() {
+        return request("health");
+    },
+
+    verifySteamLogin(tokenHash) {
+        return request("auth/verify", {
+            method: "POST",
+            body: { token_hash: tokenHash }
+        });
+    },
+
+    getMe() {
+        return request("me", { auth: true });
+    },
+
+    getGames(query = "", genre = "") {
+        const params = new URLSearchParams();
+
+        if (query) params.set("q", query);
+        if (genre) params.set("genre", genre);
+
+        return request(`games${params.size ? `?${params}` : ""}`);
+    },
+
+    getGameDetails(appId) {
+        return request(`games/${encodeURIComponent(appId)}`);
+    },
+
+    getPopularGames() {
+        return request("games/popular");
+    },
+
+    getWishlist() {
+        return request("wishlist", { auth: true });
+    },
+
+    addWishlist(game) {
+        return request("wishlist", {
+            method: "POST",
+            auth: true,
+            body: game
+        });
+    },
+
+    removeWishlist(appId) {
+        return request(`wishlist/${encodeURIComponent(appId)}`, {
+            method: "DELETE",
+            auth: true
+        });
+    },
+
+    getSteamLibrary() {
+        return request("steam/library", { auth: true });
+    },
+
+    getSteamRecent() {
+        return request("steam/recent", { auth: true });
+    },
+
+    getVideos() {
+        return request("videos");
+    },
+
+    getProducts() {
+    return request("products");
+},
+
+createOrder(items) {
+    return request("orders", {
+        method: "POST",
+        auth: true,
+        body: { items }
+    });
+},
+
+    getVideo(videoId) {
+    return request(`videos/${encodeURIComponent(videoId)}`, {
+        auth: true
+    });
+},
+
+    deleteVideo(videoId) {
+    return request(`videos/${encodeURIComponent(videoId)}`, {
+        method: "DELETE",
+        auth: true
+    });
+},
+
+    getVideoComments(videoId) {
+    return request(`videos/${encodeURIComponent(videoId)}/comments`);
+},
+
+createVideoComment(videoId, content) {
+    return request(`videos/${encodeURIComponent(videoId)}/comments`, {
+        method: "POST",
+        auth: true,
+        body: { content }
+    });
+},
+
+deleteVideoComment(commentId) {
+    return request(`comments/${encodeURIComponent(commentId)}`, {
+        method: "DELETE",
+        auth: true
+    });
+},
+
+    reactToVideo(videoId, reaction) {
+        return request(`videos/${encodeURIComponent(videoId)}/reaction`, {
+            method: "POST",
+            auth: true,
+            body: { reaction }
+        });
+    },
+
+    createVideo(video) {
+        return request("videos", {
+            method: "POST",
+            auth: true,
+            body: video
+        });
+    },
+
+    uploadVideo(file, title, description = "", thumbnail = null) {
+        const formData = new FormData();
+
+        formData.append("file", file);
+        formData.append("title", title);
+        formData.append("description", description);
+
+        if (thumbnail) {
+            formData.append("thumbnail", thumbnail);
+        }
+
+        return requestForm("videos/upload", formData, {
+            method: "POST",
+            auth: true
+        });
+    }
+};
+
+window.NexusAPI = NexusAPI;
+
 })();

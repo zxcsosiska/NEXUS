@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10131d">
+    <meta name="description" content="Просмотр видео на NEXUS VIDEO.">
+
+    <title>NEXUS VIDEO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script defer src="./js/config.js"></script>
+    <script defer src="./js/api.js"></script>
+    <script defer src="./js/video.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="index.html#home" class="brand">
+        <span class="brand-mark">N</span>
+        <span>NEXUS</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html#home" class="nav-link">Главная</a>
+        <a href="index.html#games" class="nav-link">Игры</a>
+        <a href="index.html#library" class="nav-link">Библиотека</a>
+        <a href="index.html#videos" class="nav-link active">Видео</a>
+        <a href="index.html#shop" class="nav-link">Магазин</a>
+        <a href="index.html#about" class="nav-link">О проекте</a>
+    </nav>
+
+    <div class="header-actions">
+        <span class="demo-pill">NEXUS VIDEO</span>
+        <a href="index.html#videos" class="button button-quiet">Назад</a>
+    </div>
+</header>
+
+<main class="section-wrap video-page">
+
+    <button class="text-button back-button" id="backToVideos">
+        ← Назад к видео
+    </button>
+
+    <div class="video-page-layout">
+
+        <section class="video-main">
+
+            <div class="video-player-wrapper" id="videoPlayerWrapper">
+                <p class="empty-state">Загружаем видео...</p>
+            </div>
+
+            <div class="video-page-info">
+                <h1 id="videoTitle">Загрузка...</h1>
+
+                <div class="video-author-row">
+                    <div class="video-author-avatar" id="videoAuthorAvatar">N</div>
+
+                    <div class="video-author-details">
+                        <strong id="videoAuthorName">Автор видео</strong>
+                        <span id="videoViews">NEXUS VIDEO</span>
+                    </div>
+
+                    <div class="video-reactions">
+                        <button type="button" id="likeVideoButton" class="reaction-button">
+                            👍 <span id="likeCount">0</span>
+                        </button>
+
+                        <button type="button" id="dislikeVideoButton" class="reaction-button">
+                            👎 <span id="dislikeCount">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="video-description-panel">
+                    <p id="videoDate"></p>
+                    <p id="videoDescription">Описание видео</p>
+                </div>
+
+                <section class="comments-section">
+                    <h2>Комментарии</h2>
+
+                    <form id="commentForm" class="comment-form">
+                        <textarea
+                            id="commentInput"
+                            maxlength="2000"
+                            rows="3"
+                            placeholder="Оставить комментарий..."
+                            required
+                        ></textarea>
+
+                        <button class="button button-primary" type="submit">
+                            Отправить
+                        </button>
+                    </form>
+
+                    <div id="commentsList">
+                        <p class="empty-state">Загружаем комментарии...</p>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <a class="brand" href="index.html#home">
+        <span class="brand-mark">N</span>
+        <span>NEXUS</span>
+    </a>
+
+    <span>One Platform. Every Game.</span>
+    <span>Учебный проект · DEMO 0.1 · 2026</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

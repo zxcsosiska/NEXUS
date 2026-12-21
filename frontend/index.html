@@ -490,6 +490,7 @@
 
 <!-- ОКНО ДОБАВЛЕНИЯ ВИДЕО -->
 
+
 <dialog id="videoDialog" class="modal">
 
   <form id="videoForm">
@@ -504,36 +505,75 @@
     </div>
 
     <label>
+      Тип публикации
+      <select name="source_type" id="videoSourceType" required>
+        <option value="youtube">Ссылка YouTube</option>
+        <option value="file">Видео с компьютера</option>
+      </select>
+    </label>
+
+    <label>
       Название ролика
-      <input name="title" required maxlength="90" placeholder="Название видео">
+      <input
+        name="title"
+        type="text"
+        required
+        maxlength="180"
+        placeholder="Название видео"
+      >
     </label>
+
+    <label id="videoUrlField">
+      Ссылка на YouTube
+      <input
+        name="url"
+        id="videoUrl"
+        type="url"
+        placeholder="https://www.youtube.com/watch?v=..."
+      >
+    </label>
+
+    <label id="videoFileField" hidden>
+    Выбери видеофайл
+    <input
+      name="file"
+      id="videoFile"
+      type="file"
+      accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
+    >
+    <span class="tiny-note">
+      MP4, WebM или MOV. Максимальный размер — 50 МБ.
+    </span>
+    <p id="videoFileWarning" class="video-upload-warning" hidden></p>
+  </label>
 
     <label>
-      Игра
-      <input name="game" required maxlength="60" placeholder="Название игры">
+      Описание
+      <textarea
+        name="description"
+        id="videoDescription"
+        maxlength="2000"
+        rows="4"
+        placeholder="Расскажи о своём видео..."
+      ></textarea>
     </label>
 
-    <label>
-      Ссылка на видео
-      <input name="url" type="url" required placeholder="https://...">
-    </label>
-
-    <label>
-      Автор
-      <input name="author" maxlength="40" placeholder="Твой никнейм">
-    </label>
-
-    <button class="button button-primary full-width" type="submit">
-      Добавить в каталог
+    <button
+      class="button button-primary full-width"
+      id="publishVideoButton"
+      type="submit"
+    >
+      Опубликовать видео
     </button>
 
     <p class="tiny-note">
-      Сохраняются метаданные и ссылка, не сам видеофайл.
+      Публикация доступна после входа через Steam.
     </p>
 
   </form>
 
 </dialog>
+
 
 
 <!-- ПРОФИЛЬ -->

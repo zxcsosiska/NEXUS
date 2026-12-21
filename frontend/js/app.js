@@ -530,28 +530,58 @@
         $("#libraryConnect")?.querySelector("a")?.addEventListener("click", startSteamLogin);
     }
 
-    function renderVideos() {
-        const container = $("#videosGrid");
-        if (!container) return;
-        if (!videos.length) {
-            container.innerHTML = `<p class="empty-state">Пока нет опубликованных видео.</p>`;
-            return;
-        }
 
-        container.innerHTML = videos.map(video => {
-            const youtubeId = String(video.youtube_url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/)?.[1];
-            const thumbnail = youtubeId ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg` : "";
-            return `
-                <article class="media-card video-card">
-                    <div class="game-art video-art">${thumbnail ? `<img src="${thumbnail}" alt="" loading="lazy">` : `<span class="art-symbol">▶</span>`}</div>
-                    <div class="media-card-info">
-                        <div><h3>${escapeHTML(video.title)}</h3><p>${escapeHTML(video.game || "Gaming")} · ${escapeHTML(video.author || "Пользователь")}</p></div>
-                        <a class="round-arrow" href="${escapeHTML(video.youtube_url || "#")}" target="_blank" rel="noopener noreferrer">↗</a>
-                    </div>
-                </article>
-            `;
-        }).join("");
+
+
+function renderVideos() {
+    const container = $("#videosGrid");
+    if (!container) return;
+
+    if (!videos.length) {
+        container.innerHTML = `<p class="empty-state">Пока нет опубликованных видео.</p>`;
+        return;
     }
+
+    container.innerHTML = videos.map(video => {
+        const youtubeId = String(video.youtube_url || "").match(
+            /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/
+        )?.[1];
+
+        const isFile = video.source_type === "file";
+
+        const thumbnail = video.thumbnail_url ||
+            (youtubeId
+                ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
+                : "");
+
+        const media = thumbnail
+            ? `<img class="video-thumbnail" src="${escapeHTML(thumbnail)}" alt="${escapeHTML(video.title)}" loading="lazy">`
+            : `<div class="video-thumbnail video-thumbnail-placeholder"><span>▶</span></div>`;
+
+        return `
+            <article class="media-card video-card">
+                <a class="video-card-link" href="video.html?id=${encodeURIComponent(video.id)}">
+                    <div class="video-thumbnail-wrapper">
+                        ${media}
+                        <span class="video-play-icon">▶</span>
+                    </div>
+                    <div class="media-card-info">
+                        <div>
+                            <h3>${escapeHTML(video.title)}</h3>
+                            <p>${isFile ? "Загруженное видео" : "YouTube"} · NEXUS VIDEO</p>
+                        </div>
+                    </div>
+                </a>
+                ${video.description
+                    ? `<p class="video-description">${escapeHTML(video.description)}</p>`
+                    : ""}
+            </article>
+        `;
+    }).join("");
+}
+
+
+
 
     function renderProducts() {
         const container = $("#productsGrid");
@@ -633,59 +663,330 @@
             renderCart();
         });
 
-        $("#checkoutButton")?.addEventListener("click", () => {
-            toast(cart.length ? "Демонстрационное оформление заказа пока не подключено" : "Корзина пуста");
-        });
+        $("#checkoutButton")?.addEventListener("click", async () => {
+    if (!cart.length) {
+        toast("Корзина пуста");
+        return;
     }
 
-    function setupVideoForm() {
+    if (!NexusAPI.hasSession()) {
+        toast("Войдите в аккаунт, чтобы оформить заказ");
+        return;
+    }
+
+    const button = $("#checkoutButton");
+    button.disabled = true;
+
+    try {
+        const result = await NexusAPI.createOrder(
+            cart.map(item => ({
+                product_id: item.id,
+                quantity: item.quantity
+            }))
+        );
+
+        const orderId = result.order.id.slice(0, 8);
+const orderTotal = formatPrice(result.order.total_amount);
+
+cart = [];
+localStorage.setItem("nexus_cart", JSON.stringify(cart));
+
+renderCart();
+
+toast(`Заказ № ${orderId} успешно оформлен на сумму ${orderTotal}`);
+
+await loadApiData();
+
+    } catch (error) {
+        console.error("Ошибка оформления заказа:", error);
+        toast(error.message || "Не удалось оформить заказ");
+    } finally {
+        button.disabled = false;
+    }
+});
+    }
+
+async function createVideoThumbnail(file) {
+    const video = document.createElement("video");
+    const objectUrl = URL.createObjectURL(file);
+
+    video.preload = "auto";
+    video.muted = true;
+    video.playsInline = true;
+    video.src = objectUrl;
+
+    try {
+        await new Promise((resolve, reject) => {
+            video.addEventListener("loadedmetadata", resolve, { once: true });
+            video.addEventListener("error", () => reject(
+                new Error("Не удалось прочитать видео для создания обложки")
+            ), { once: true });
+        });
+
+        if (!video.videoWidth || !video.videoHeight) {
+            throw new Error("Не удалось определить размеры видео");
+        }
+
+        const seekTime = Math.min(1, video.duration / 2);
+
+        if (Number.isFinite(seekTime) && seekTime > 0) {
+            await new Promise((resolve, reject) => {
+                video.addEventListener("seeked", resolve, { once: true });
+                video.addEventListener("error", () => reject(
+                    new Error("Не удалось получить кадр видео")
+                ), { once: true });
+
+                video.currentTime = seekTime;
+            });
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 640;
+        canvas.height = 360;
+
+        const context = canvas.getContext("2d");
+
+        const videoRatio = video.videoWidth / video.videoHeight;
+        const targetRatio = 16 / 9;
+
+        let sx = 0;
+        let sy = 0;
+        let sw = video.videoWidth;
+        let sh = video.videoHeight;
+
+        if (videoRatio > targetRatio) {
+            sw = video.videoHeight * targetRatio;
+            sx = (video.videoWidth - sw) / 2;
+        } else {
+            sh = video.videoWidth / targetRatio;
+            sy = (video.videoHeight - sh) / 2;
+        }
+
+        context.drawImage(
+            video,
+            sx, sy, sw, sh,
+            0, 0, canvas.width, canvas.height
+        );
+
+        const blob = await new Promise(resolve => {
+            canvas.toBlob(resolve, "image/jpeg", 0.85);
+        });
+
+        if (!blob) {
+            throw new Error("Не удалось создать изображение обложки");
+        }
+
+        return new File([blob], "thumbnail.jpg", {
+            type: "image/jpeg"
+        });
+
+    } finally {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        URL.revokeObjectURL(objectUrl);
+    }
+}
+
+
+        function setupVideoForm() {
         const form = $("#videoForm");
         const dialog = $("#videoDialog");
-        $("#addVideoButton")?.addEventListener("click", () => dialog?.showModal());
+        const sourceType = $("#videoSourceType");
+        const urlField = $("#videoUrlField");
+        const fileField = $("#videoFileField");
+        const urlInput = $("#videoUrl");
+        const fileInput = $("#videoFile");
+        const fileWarning = $("#videoFileWarning");
+        const publishButton = $("#publishVideoButton");
+
+        $("#addVideoButton")?.addEventListener("click", () => {
+            if (!NexusAPI.hasSession()) {
+                toast("Сначала войди через Steam");
+                $("#profileDialog")?.showModal();
+                return;
+            }
+
+            dialog?.showModal();
+        });
+
         $("#closeVideoDialog")?.addEventListener("click", () => dialog?.close());
+
+        function validateSelectedFile() {
+            const file = fileInput?.files?.[0];
+
+            if (!file) {
+                fileWarning.hidden = true;
+                return true;
+            }
+
+            const sizeMB = file.size / (1024 * 1024);
+
+            if (file.size > 50 * 1024 * 1024) {
+                fileWarning.textContent =
+                    `Размер видео: ${sizeMB.toFixed(1)} МБ. Максимальный размер — 50 МБ. Выбери файл поменьше.`;
+
+                fileWarning.hidden = false;
+                return false;
+            }
+
+            if (file.size <= 0) {
+                fileWarning.textContent = "Выбранный файл пустой.";
+                fileWarning.hidden = false;
+                return false;
+            }
+
+            fileWarning.hidden = true;
+            return true;
+        }
+
+        function updateSourceType() {
+            const isFile = sourceType?.value === "file";
+
+            if (urlField) urlField.hidden = isFile;
+            if (fileField) fileField.hidden = !isFile;
+
+            if (urlInput) urlInput.required = !isFile;
+            if (fileInput) fileInput.required = isFile;
+
+            if (!isFile && fileWarning) {
+                fileWarning.hidden = true;
+            }
+        }
+
+        sourceType?.addEventListener("change", updateSourceType);
+        fileInput?.addEventListener("change", validateSelectedFile);
+
+        updateSourceType();
 
         form?.addEventListener("submit", async event => {
             event.preventDefault();
+
+            if (!NexusAPI.hasSession()) {
+                toast("Сначала войди через Steam");
+                return;
+            }
+
             const data = new FormData(form);
-            const video = {
-                title: String(data.get("title") || "").trim(),
-                game: String(data.get("game") || "").trim(),
-                youtube_url: String(data.get("url") || "").trim()
-            };
+            const title = String(data.get("title") || "").trim();
+            const description = String(data.get("description") || "").trim();
+            const type = sourceType?.value || "youtube";
+
+            if (!title || title.length > 180) {
+                toast("Укажи название длиной до 180 символов");
+                return;
+            }
+
+            if (description.length > 2000) {
+                toast("Описание не должно превышать 2000 символов");
+                return;
+            }
+
+            if (type === "file") {
+                const file = fileInput?.files?.[0];
+
+                if (!file) {
+                    toast("Выбери видеофайл");
+                    return;
+                }
+
+                if (!validateSelectedFile()) {
+                    return;
+                }
+
+                const allowedTypes = [
+                    "video/mp4",
+                    "video/webm",
+                    "video/quicktime"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+                    toast("Поддерживаются только MP4, WebM и MOV");
+                    return;
+                }
+            }
+
+            if (publishButton) {
+                publishButton.disabled = true;
+                publishButton.textContent = "Публикуем...";
+            }
 
             try {
-                await NexusAPI.createVideo(video);
-                toast("Видео опубликовано");
+                if (type === "file") {
+                    const file = fileInput.files[0];
+
+                    const thumbnail = await createVideoThumbnail(file);
+
+await NexusAPI.uploadVideo(
+    file,
+    title,
+    description,
+    thumbnail
+);
+                } else {
+                    const youtubeUrl = String(data.get("url") || "").trim();
+
+                    if (!youtubeUrl) {
+                        throw new Error("Укажи ссылку на YouTube");
+                    }
+
+                    await NexusAPI.createVideo({
+                        title,
+                        description,
+                        youtube_url: youtubeUrl
+                    });
+                }
+
+                toast("Видео успешно опубликовано");
+
                 form.reset();
+                updateSourceType();
+                fileWarning.hidden = true;
                 dialog?.close();
+
                 const result = await NexusAPI.getVideos();
                 videos = result.videos || [];
                 renderVideos();
+
             } catch (error) {
-                toast(error.message || "Не удалось добавить видео");
+                toast(error.message || "Не удалось опубликовать видео");
+            } finally {
+                if (publishButton) {
+                    publishButton.disabled = false;
+                    publishButton.textContent = "Опубликовать видео";
+                }
             }
         });
     }
 
-    async function loadApiData() {
-        try {
-            const [videoResult, productResult] = await Promise.all([
-                NexusAPI.getVideos(),
-                NexusAPI.getProducts()
-            ]);
-            videos = videoResult.videos || [];
-            products = (productResult.products || []).map(product => ({
-                ...product,
-                price: Number(product.price || 0)
-            }));
-        } catch {
-            videos = [];
-            products = [];
-        }
-        renderVideos();
-        renderProducts();
-        renderCart();
+
+
+async function loadApiData() {
+    try {
+        const videoResult = await NexusAPI.getVideos();
+        videos = videoResult.videos || [];
+    } catch (error) {
+        console.error("Ошибка загрузки видео:", error);
+        videos = [];
     }
+
+    try {
+        const productResult = await NexusAPI.getProducts();
+
+        products = (productResult.products || []).map(product => ({
+            ...product,
+            price: Number(product.price || 0)
+        }));
+    } catch (error) {
+        console.error("Ошибка загрузки товаров:", error);
+        products = [];
+    }
+
+    renderVideos();
+    renderProducts();
+    renderCart();
+}
+
 
     async function checkApi() {
         try {
